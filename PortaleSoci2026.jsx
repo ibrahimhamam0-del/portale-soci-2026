@@ -648,6 +648,149 @@ export default function App() {
       {/* CONTENUTO PRINCIPALE */}
       <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
         {/* ============================================================
+            VISTA 1: MODULO DI ISCRIZIONE SOCIO (PUBBLICO)
+        ============================================================ */}
+        {activeTab === 'iscrizione' && (
+          <div className="max-w-xl mx-auto">
+            <div className="bg-[#FAF7F2] text-[#081E2B] rounded-2xl shadow-2xl border-2 border-[#C89D3C]/50 overflow-hidden">
+              <div className="bg-gradient-to-r from-[#081E2B] via-[#0E2F44] to-[#081E2B] px-6 py-5 border-b-2 border-[#D4A237]/60 flex items-center gap-3">
+                <UserPlus className="w-6 h-6 text-[#F5B82E]" />
+                <div>
+                  <h2
+                    className="text-xl sm:text-2xl font-bold text-[#F5B82E]"
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  >
+                    Modulo Iscrizione Socio 2026
+                  </h2>
+                  <p className="text-xs text-[#D9C2A3]">
+                    Quota associativa fissa e uguale per tutti: 10 €
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-7">
+                {formSuccess ? (
+                  <div className="text-center py-6 space-y-4">
+                    <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                      <CheckCircle2 className="w-8 h-8" />
+                    </div>
+                    <h3
+                      className="text-2xl font-bold text-[#081E2B]"
+                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                    >
+                      Richiesta Inviata!
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
+                      Grazie per aver richiesto l&apos;iscrizione a <strong>Il Dialogo Bolzano</strong>. La tua richiesta è ora in attesa di approvazione da parte dell&apos;amministrazione.
+                    </p>
+                    <button
+                      onClick={() => setFormSuccess(false)}
+                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A237] to-[#F5B82E] hover:brightness-105 text-[#081E2B] text-sm font-bold shadow-sm transition-all"
+                    >
+                      Invia un&apos;altra richiesta
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleRegistrationSubmit} className="space-y-4">
+                    {formError && (
+                      <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2">
+                        <XCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                        <span>{formError}</span>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-[#081E2B] mb-1.5">
+                          Nome *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.nome}
+                          onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
+                          placeholder="Es. Ibrahim"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-[#081E2B] focus:outline-none focus:ring-2 focus:ring-[#D4A237]/50 focus:border-[#D4A237]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-[#081E2B] mb-1.5">
+                          Cognome *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.cognome}
+                          onChange={(e) => setFormData({ ...formData, cognome: e.target.value })}
+                          placeholder="Es. Hamam"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-[#081E2B] focus:outline-none focus:ring-2 focus:ring-[#D4A237]/50 focus:border-[#D4A237]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#081E2B] mb-1.5">
+                        Telefono / WhatsApp *
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        value={formData.telefono}
+                        onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
+                        placeholder="+39 333 1234567"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-[#081E2B] focus:outline-none focus:ring-2 focus:ring-[#D4A237]/50 focus:border-[#D4A237]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#081E2B] mb-1.5">
+                        Email *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="nome@esempio.it"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-[#081E2B] focus:outline-none focus:ring-2 focus:ring-[#D4A237]/50 focus:border-[#D4A237]"
+                      />
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-white border border-[#C89D3C]/35 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                        Quota Associativa 2026
+                      </span>
+                      <span className="px-3 py-1 rounded-full text-sm font-extrabold bg-[#081E2B] text-[#F5B82E]">
+                        10 €
+                      </span>
+                    </div>
+
+                    <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-1">
+                      <input
+                        type="checkbox"
+                        checked={formData.consenso}
+                        onChange={(e) => setFormData({ ...formData, consenso: e.target.checked })}
+                        className="mt-0.5 w-4 h-4 accent-[#D4A237] rounded"
+                      />
+                      <span>
+                        Acconsento al trattamento dei dati personali forniti per la gestione della richiesta di iscrizione all&apos;associazione <strong>Il Dialogo Bolzano</strong>.
+                      </span>
+                    </label>
+
+                    <button
+                      type="submit"
+                      className="w-full py-3 rounded-xl bg-gradient-to-r from-[#D4A237] to-[#F5B82E] hover:brightness-105 text-[#081E2B] font-extrabold text-sm shadow-md transition-all"
+                    >
+                      Invia Richiesta di Iscrizione
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ============================================================
             VISTA 1B: AREA SOCIO - "LA MIA TESSERA" (DOPO 2 MESI)
         ============================================================ */}
         {activeTab === 'tessera' && (
